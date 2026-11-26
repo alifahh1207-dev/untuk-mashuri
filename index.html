@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Mashuri Zaelany Ahmad ♡</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #fff0f5;
+  color: #805568;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 18px 45px;
+  animation: fade .6s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fade {
+  from {opacity: 0; transform: translateY(12px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+  color: #bd7897;
+  font-size: 27px;
+  margin: 20px 0;
+}
+
+h2 {
+  color: #bd7897;
+  margin-bottom: 15px;
+}
+
+p {
+  line-height: 1.8;
+  font-size: 15px;
+  white-space: pre-line;
+}
+
+button {
+  border: none;
+  background: #e9a9c3;
+  color: white;
+  padding: 13px 23px;
+  border-radius: 25px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  margin: 12px 5px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px #dba1b566;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.card {
+  background: #fffafd;
+  border: 2px solid #f2c5d7;
+  border-radius: 22px;
+  padding: 25px 20px;
+  max-width: 480px;
+  margin: 25px auto;
+  box-shadow: 0 6px 18px #dca5bb44;
+}
+
+.teddy {
+  font-size: 85px;
+  margin: 25px 0;
+}
+
+.small {
+  font-size: 13px;
+  color: #b17b92;
+}
+
+/* MUSIC PLAYER */
+
+.music-player {
+  width: min(340px, 95%);
+  margin: 20px auto;
+  padding: 10px;
+  background: #fffafd;
+  border: 2px solid #efb8ce;
+  border-radius: 18px;
+  box-shadow: 0 4px 12px #dca5bb55;
+}
+
+.music-player p {
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: #bd7897;
+}
+
+.music-player iframe {
+  width: 100%;
+  height: 190px;
+  border: none;
+  border-radius: 12px;
+}
+
+/* GIFTS */
+
+.gifts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  max-width: 380px;
+  margin: 25px auto;
+}
+
+.gift {
+  background: #fffafd;
+  border: 2px solid #efc0d3;
+  border-radius: 18px;
+  padding: 22px 8px;
+  font-size: 42px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px #dca5bb44;
+}
+
+.gift span {
+  display: block;
+  font-size: 12px;
+  margin-top: 8px;
+  color: #bd7897;
+}
+
+.answer-box {
+  width: 100%;
+  padding: 13px;
+  border: 2px solid #efc0d3;
+  border-radius: 12px;
+  outline: none;
+  font-size: 15px;
+  margin: 15px 0;
+  color: #805568;
+  background: white;
+}
+
+.status {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+/* GAME */
+
+#gameArea {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: 390px;
+  background: #ffe3ed;
+  border: 3px solid #efb8ce;
+  border-radius: 20px;
+  margin: 20px auto;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  font-size: 30px;
+  cursor: pointer;
+  user-select: none;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  from {top: -40px;}
+  to {top: 420px;}
+}
+
+/* SCRAPBOOK */
+
+.falling-box {
+  font-size: 100px;
+  animation: drop 1.5s ease;
+  margin: 30px 0;
+}
+
+@keyframes drop {
+  0% {
+    transform: translateY(-400px) rotate(-20deg);
+    opacity: 0;
+  }
+  70% {
+    transform: translateY(20px) rotate(10deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+}
+
+.book {
+  background: #fffafd;
+  border: 3px solid #e9b4ca;
+  border-radius: 20px;
+  max-width: 480px;
+  padding: 28px 20px;
+  margin: 20px auto;
+  min-height: 300px;
+  box-shadow: 0 5px 15px #dca5bb55;
+}
+
+.book p {
+  text-align: left;
+}
+
+.page-number {
+  color: #cf91ad;
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+/* LOVE RAIN */
+
+.heart-rain {
+  position: fixed;
+  top: -30px;
+  animation: rain 5s linear forwards;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@keyframes rain {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width:380px) {
+  h1 {font-size: 23px;}
+  .page {padding-left: 13px; padding-right: 13px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC PLAYER -->
+<div class="music-player" id="musicPlayer">
+  <p>🎵 OUR SONG — PANASEA ♡</p>
+
+  <iframe
+    id="musicFrame"
+    src="https://www.youtube.com/embed/b1ACXHuMmAc"
+    title="Panasea - Rumah Sakit"
+    allow="encrypted-media; picture-in-picture"
+    allowfullscreen>
+  </iframe>
+</div>
+
+
+<!-- HOME -->
+<section class="page active" id="home">
+
+  <div class="teddy">🧸</div>
+
+  <h1>For My Mashuri Zaelany Ahmad</h1>
+
+  <div class="card">
+    <p>hai sayangku, ini aku buat sendiri dari hasilku untuk pria kesayanganku. terimakasih sudah menyempatkan untuk baca yang aku siapkan untuk kamu, sayangku</p>
+  </div>
+
+  <button onclick="showPage('opening')">
+    Buka Kejutanmu ♡
+  </button>
+
+</section>
+
+
+<!-- OPENING LETTER -->
+<section class="page" id="opening">
+
+  <h1>Untuk Pria Kesayanganku</h1>
+
+  <div class="card">
+    <p>hai sayang, ini masih sebagian yang kamu baca. ini pure dari hati aku langsung ngetiknyaa. terimakasih banyaak sudah bertahan dan mau perjuangin aku sejauh ini yaa sayangku. terimakasih banyak atas segala perhatian, waktu dan masih banyak yang buat aku bangga sama kamu. terimakasih banyak selalu ada buat aku sayangg, aku sayang kamu</p>
+
+    <br>
+    <p><i>with all my love</i></p>
+  </div>
+
+  <button onclick="showPage('quiz')">
+    Lanjutkan ♡
+  </button>
+
+</section>
+
+
+<!-- QUIZ MENU -->
+<section class="page" id="quiz">
+
+  <h1>Choose Your Little Gifts 🎁</h1>
+
+  <div class="card">
+    <p>aku ada tebak tebakan nih tentang aku dan hubungan kita, wajib dijawab yaa. AWAS AJAA KALO ADA YANG SALAH, aku hajar!!!</p>
+  </div>
+
+  <p class="small">Pilih hadiah yang ingin kamu buka terlebih dahulu!</p>
+
+  <div class="gifts">
+
+    <div class="gift" onclick="openQuestion(0)">
+      🎁<span>Hadiah 1</span>
+    </div>
+
+    <div class="gift" onclick="openQuestion(1)">
+      🎀<span>Hadiah 2</span>
+    </div>
+
+    <div class="gift" onclick="openQuestion(2)">
+      💝<span>Hadiah 3</span>
+    </div>
+
+    <div class="gift" onclick="openQuestion(3)">
+      🎁<span>Hadiah 4</span>
+    </div>
+
+    <div class="gift" onclick="openQuestion(4)">
+      💗<span>Hadiah 5</span>
+    </div>
+
+    <div class="gift" onclick="checkUnlock()">
+      🎀<span>Hadiah Spesial</span>
+    </div>
+
+  </div>
+
+  <p id="quizProgress" class="status">
+    0/5 pertanyaan terjawab
+  </p>
+
+  <button id="gameUnlock"
+    style="display:none"
+    onclick="showPage('game')">
+    Mulai Permainan ♡
+  </button>
+
+</section>
+
+
+<!-- QUESTION -->
+<section class="page" id="question">
+
+  <h1>Open Your Gift ♡</h1>
+
+  <div class="card">
+
+    <div style="font-size:65px">🎁</div>
+
+    <h2 id="questionTitle"></h2>
+
+    <input
+      class="answer-box"
+      id="answerInput"
+      type="text"
+      placeholder="Tulis jawabanmu di sini..."
+    >
+
+    <button onclick="submitAnswer()">
+      Jawab ♡
+    </button>
+
+    <p id="answerStatus" class="status"></p>
+
+    <button onclick="showPage('quiz')">
+      Kembali ke hadiah
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- GAME -->
+<section class="page" id="game">
+
+  <h1>Catch My Hearts! ♡</h1>
+
+  <div class="card">
+    <p>EITSS, sebelum masuk ke album kenangan kita, ada satu permainan lagi nih, seru laa ini pokoknyaaa
+
+Tangkap hati sebanyak-banyaknya. Jangan sampai ada yang terlewat yak. TANGKAPP BANYAK BANYAKKK SENGG ini cinta aku ke kamu soalnyaa
+
+YUKKK MAIN SAYANGGG</p>
+  </div>
+
+  <h2 id="timer">Waktu: 30</h2>
+  <h2 id="score">Hati: 0</h2>
+
+  <div id="gameArea"></div>
+
+  <button id="startGame" onclick="startGame()">
+    MULAI MAIN ♡
+  </button>
+
+  <p id="gameMessage"></p>
+
+</section>
+
+
+<!-- GAME RESULT -->
+<section class="page" id="gameResult">
+
+  <div class="teddy">🧸💗</div>
+
+  <div class="card">
+    <h1 id="resultTitle"></h1>
+    <p id="resultText"></p>
+  </div>
+
+  <button id="continueScrapbook"
+    onclick="showPage('scrapbookIntro')">
+    Lihat Scrapbook ♡
+  </button>
+
+  <button id="retryButton" onclick="showPage('game')">
+    Coba Lagi
+  </button>
+
+</section>
+
+
+<!-- SCRAPBOOK INTRO -->
+<section class="page" id="scrapbookIntro">
+
+  <h1>A Special Gift For You ♡</h1>
+
+  <p>Look! Something is falling from the sky...</p>
+
+  <div class="falling-box">🎁</div>
+
+  <div class="card">
+    <p>ada hadiah kecil yang sudah aku siapkan khusus buat kamu, sayangku.</p>
+  </div>
+
+  <button onclick="openScrapbook()">
+    OPEN YOUR GIFT ♡
+  </button>
+
+</section>
+
+
+<!-- SCRAPBOOK -->
+<section class="page" id="scrapbook">
+
+  <h1>Our Little Scrapbook ♡</h1>
+
+  <div class="book">
+
+    <h2 id="slideTitle"></h2>
+
+    <p id="slideText"></p>
+
+    <div class="page-number" id="slideNumber"></div>
+
+  </div>
+
+  <button id="prevButton" onclick="changeSlide(-1)">
+    ← Previous
+  </button>
+
+  <button id="nextButton" onclick="changeSlide(1)">
+    Next →
+  </button>
+
+</section>
+
+
+<!-- FINAL LETTER -->
+<section class="page" id="finalLetter">
+
+  <div class="teddy">💗🧸</div>
+
+  <h1>Untuk Mashuri Kesayanganku</h1>
+
+  <div class="card">
+    <p>aku gatau harus ngomong apalagi, tapi aku beruntung ketemu sama kamu. terimakasih sudah datang dihidupku dan jadi warna buat aku sayang. terimakasih banyak sudah jadi sosok pria yang bisa aku banggakan dan andalkan, terus jadi pria yang gampang tersenyum ya sayang, semesta bakal jaga kamu kalau aku gabisa genggam tangan kamu disamping aku. aku mencintaimu lebih dari yang kamu tau, tolong jaga kesehatan kamu dan tolong tetap jadi mashuri yang kukenal ya sayang.</p>
+
+    <br>
+
+    <p><i>Selalu jadi pria kesayanganku, yaa.</i></p>
+  </div>
+
+  <button onclick="showPage('ending')">
+    One Last Surprise ♡
+  </button>
+
+</section>
+
+
+<!-- ENDING -->
+<section class="page" id="ending">
+
+  <div class="teddy">🧸💗</div>
+
+  <h1>A LITTLE RAIN OF LOVE FOR YOU ♡</h1>
+
+  <div class="card">
+    <p>Thank you for being my favorite person, Mashuri.
+
+I LOVE YOU SO MUCHHH! 💗</p>
+  </div>
+
+  <button onclick="startRain()">
+    Let It Rain ♡
+  </button>
+
+  <button onclick="showPage('home')">
+    Back to Beginning
+  </button>
+
+</section>
+
+
+<script>
+
+/* PAGE CONTROL */
+
+function showPage(id) {
+
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  // Musik hanya terlihat di halaman pembuka
+  const musicPlayer = document.getElementById('musicPlayer');
+
+  if (id === 'home' || id === 'opening') {
+    musicPlayer.style.display = 'block';
+  } else {
+    musicPlayer.style.display = 'none';
+  }
+
+  window.scrollTo(0,0);
+}
+
+
+/* QUIZ */
+
+const questions = [
+  {
+    q: "warna apa yang paling aku suka",
+    a: ["merah", "biru", "pink"]
+  },
+  {
+    q: "panggilan apa yang paling aku suka dari kamu",
+    a: ["sayang", "cantik", "bee", "adek"]
+  },
+  {
+    q: "kapan tanggal lahir aku (tanggal/bulan/tahun)",
+    a: [
+      "17/12/2009",
+      "17-12-2009",
+      "17122009",
+      "17 desember 2009",
+      "17 desember",
+      "tujuh belas desember",
+      "tujuh belas desember dua ribu sembilan"
+    ]
+  },
+  {
+    q: "kemana pertama kali kita firstdate",
+    a: ["simpul kota"]
+  },
+  {
+    q: "model rambut kamu gimana yang paling aku suka",
+    a: ["buzzcut"]
+  }
+];
+
+let answered = [false,false,false,false,false];
+let correct = [false,false,false,false,false];
+
+let currentQuestion = 0;
+
+function openQuestion(index) {
+
+  currentQuestion = index;
+
+  document.getElementById('questionTitle').innerText =
+    questions[index].q;
+
+  document.getElementById('answerInput').value = "";
+
+  document.getElementById('answerStatus').innerText =
+    answered[index]
+      ? "Hadiah ini sudah kamu jawab. Kamu boleh mencoba lagi!"
+      : "";
+
+  showPage('question');
+}
+
+function submitAnswer() {
+
+  let value = document.getElementById('answerInput')
+    .value.trim().toLowerCase();
+
+  if (!value) {
+    document.getElementById('answerStatus').innerText =
+      "Isi jawabannya dulu yaa!";
+    return;
+  }
+
+  let isCorrect = questions[currentQuestion].a
+    .includes(value);
+
+  answered[currentQuestion] = true;
+  correct[currentQuestion] = isCorrect;
+
+  if (isCorrect) {
+
+    document.getElementById('answerStatus').innerText =
+      "BENARRR! Pinter banget sayangkuuu! 💗";
+
+  } else {
+
+    document.getElementById('answerStatus').innerText =
+      "Yahh, masih salah sayang. Coba lagi yaa!";
+
+  }
+
+  updateQuiz();
+}
+
+function updateQuiz() {
+
+  let totalAnswered = answered.filter(Boolean).length;
+  let totalCorrect = correct.filter(Boolean).length;
+
+  document.getElementById('quizProgress').innerText =
+    totalAnswered + "/5 pertanyaan terjawab | " +
+    totalCorrect + " jawaban benar";
+
+  if (totalAnswered === 5 && totalCorrect >= 3) {
+
+    document.getElementById('gameUnlock').style.display =
+      "inline-block";
+
+    alert("IHHH KERENNYA SAYANGKUUU UDAH BISAAA JAWAB PERTANYAANNYAAA. terimakasih banyak sayangg udaaa bisaa ngenalin akuu dengan baikk");
+
+  } else if (totalAnswered === 5 && totalCorrect < 3) {
+
+    document.getElementById('gameUnlock').style.display =
+      "none";
+
+    alert("ish kamu punn. masi adaa yang salah, udah ga sayang aku lagi la inii, fiks. ulang sampai berhasilll yaa sayangkuuu, kamu pasti bisaaa");
+
+  }
+}
+
+function checkUnlock() {
+
+  let totalAnswered = answered.filter(Boolean).length;
+  let totalCorrect = correct.filter(Boolean).length;
+
+  if (totalAnswered === 5 && totalCorrect >= 3) {
+    showPage('game');
+  } else {
+    alert("Selesaikan dulu lima pertanyaannya yaa sayang! 💗");
+  }
+}
+
+
+/* GAME */
+
+let gameScore = 0;
+let timeLeft = 30;
+
+let gameInterval;
+let heartInterval;
+
+let gameRunning = false;
+
+function startGame() {
+
+  if (gameRunning) return;
+
+  gameScore = 0;
+  timeLeft = 30;
+  gameRunning = true;
+
+  document.getElementById('score').innerText = "Hati: 0";
+
+  document.getElementById('timer').innerText = "Waktu: 30";
+
+  document.getElementById('gameArea').innerHTML = "";
+
+  document.getElementById('startGame').style.display = "none";
+
+  document.getElementById('gameMessage').innerText = "";
+
+  heartInterval = setInterval(createHeart, 650);
+
+  gameInterval = setInterval(() => {
+
+    timeLeft--;
+
+    document.getElementById('timer').innerText =
+      "Waktu: " + timeLeft;
+
+    if (timeLeft <= 0) {
+      finishGame();
+    }
+
+  },1000);
+}
+
+function createHeart() {
+
+  if (!gameRunning) return;
+
+  const area = document.getElementById('gameArea');
+
+  const heart = document.createElement('div');
+
+  heart.className = 'heart';
+  heart.innerText = '💗';
+
+  heart.style.left =
+    Math.random() * (area.clientWidth - 40) + 'px';
+
+  heart.onclick = function() {
+
+    if (!gameRunning) return;
+
+    gameScore++;
+
+    document.getElementById('score').innerText =
+      "Hati: " + gameScore;
+
+    heart.remove();
+
+  };
+
+  area.appendChild(heart);
+
+  setTimeout(() => heart.remove(),3000);
+}
+
+function finishGame() {
+
+  gameRunning = false;
+
+  clearInterval(gameInterval);
+  clearInterval(heartInterval);
+
+  document.getElementById('gameArea').innerHTML = "";
+
+  document.getElementById('startGame').style.display =
+    "inline-block";
+
+  if (gameScore >= 10) {
+
+    document.getElementById('resultTitle').innerText =
+      "YEEEEYYY! KAMU BERHASILLL!";
+
+    document.getElementById('resultText').innerText =
+      "Pinter banget sih sayang akuuu. Nih, ada satu kejutan kecil lagi buat kamu. Sekarang waktunya melihat album kenangan kitaaa! ♡";
+
+    document.getElementById('retryButton').style.display =
+      "none";
+
+    document.getElementById('continueScrapbook').style.display =
+      "inline-block";
+
+  } else {
+
+    document.getElementById('resultTitle').innerText =
+      "YAHHH, KOK HABIS WAKTUNYAAA?";
+
+    document.getElementById('resultText').innerText =
+      "YAHHH, KOK HABIS WAKTUNYAAA? HAHAHA, coba lagi dong sayanggg. Masa menangkap hati aku aja nggak bisaaa? ♡";
+
+    document.getElementById('retryButton').style.display =
+      "inline-block";
+
+    document.getElementById('continueScrapbook').style.display =
+      "none";
+
+  }
+
+  showPage('gameResult');
+}
+
+
+/* SCRAPBOOK */
+
+const slides = [
+
+  {
+    title: "Our Little Scrapbook ♡",
+    text: "baca nya pelan aja yaa sayangg, ini ucapan terimakasih dan permintaan maafku selama ini buat kamu sayangku"
+  },
+
+  {
+    title: "A Little Thank You ♡",
+    text: "hai sayaangg, terimakasih ya udah mau melewati game game tadii. ini scrapbook aku buat khusus buat kamu hehe pake codingan yang aku pelajari sendirii. sayangku, terimakasih banyak sudah mau menerima aku apa adanyaa sayangg, terimakasih tidak pernah menuntut apapunn dari akuu, terimakasih banyak sudahh mengusahakan akuu sayangg, karna aku banyak maunyaaa. maaf yaa sayang kalau aku adaa kurangnyaa, tapi aku bakal berusaha buat cukupp untuk kamu sayangkuu, dan maaf kalo aku sering buat kamu pusingg sama sikap akuu hehee. wofyuuu"
+  },
+
+  {
+    title: "My Favorite Person ♡",
+    text: "kamu keren sayangg, kamu gantengg, manisss jadi jangan sukaa insecure yaa, tapi gapernah sih HAHAHHA. kamu pedeann soalnyaa. tapi cowoku emang keren loh, udah atlet, tinggi, ganteng, baik, wangi, rapi point plus nya jadi cowoku lagi. aku sukaa semua sikap kamuu, aku gaakan pernah marah sayangg, aku suka kamu cemburuu, aku suka kamu larangg, aku sukaa kalau itu kamuu. jangan sering sungkan atau takut yaa sayang untuk ngungkapin sesuatuu, dan maaf yaa sayang udah sering ngelarang kamu mainn atau badmood pas kamu tinggal mainn."
+  },
+
+  {
+    title: "Please Take Care ♡",
+    text: "duh kebanggaanku inii, kalo minum obat payah kalii disuruh nyaa, katanya sih pahitt terus susah nelannyaaa. tapi tetep aja, gaboleh yaa sayang. kalo emang udah ada tanda mau sakitt langsung minum obatnya sayanggg, jangann ditahann. jangan cape capeee jugaa, apalagi kamu mau pkl sayangkuuu. jangan sering ketinggalannn mamm nya yaa sayang, dijagaa tetap pola makannyaaa. latihaan jugaa kalo misal masih mauu, latihan ajaa sayanggg tapi jangan luka! kalo kesekolah juga jangan ngebut bawanya ya!"
+  },
+
+  {
+    title: "I'm Always Here ♡",
+    text: "kalo capee, pulangnya ke aku yaa sayang. jangan tutup tutupin apapun dari akuu, buka semua sama akuu yaa jangan ada yang di sembunyiin, gasukaaa. aku selalu dukung kamu sayang apapun yang terjadii, aku yang bakal megang kamu disaat kamu jatuh dan aku yang bakal meluk kamu disaat kamu berhasil nantiii. akuu bakal selalu dukung apapun jalan kamuu, dengan akuu disamping kamuu. semangaattt sayangkuuuu di perjuangan kamu kali inii, ku bakal genggam tangan kamuu SELAMANYAAAA"
+  },
+
+  {
+    title: "Together ♡",
+    text: " sayang, kita lalui bersama sama yaa? jangan dilepasinn tangan kitaaa. aku gabakal bisaa bahagia tanpa kamuu. ayo kita bahagia nya sama samaa, kalo kita capee wajar, kalo kita bosan nanti wajarr, tapi tetep harus komunikasi yaa sayang biar kita tau dimana yang harus kita perbaikii. aku mau sama kamu selamanyaaa sayangggkuu "
+  },
+
+  {
+    title: "The Last Page ♡",
+    text: "HEHEHHEE PESANNYA KEBANYAKAN YAA? pasti kamuu capee bacanyaaa. tapi apapun ituu, aku selalu bangga sama kamuu, terimakasih sudah mau bertahan sama aku, terimakasih untuk segala yang sudah kamu lakukan untuk akuu sayang dan maaf aku belum jadi yang terbaik untuk kamu. i love you 3000, Mashuri Zaelany Ahmad ku."
+  }
+
+];
+
+let slideIndex = 0;
+
+function openScrapbook() {
+
+  slideIndex = 0;
+
+  renderSlide();
+
+  showPage('scrapbook');
+}
+
+function renderSlide() {
+
+  document.getElementById('slideTitle').innerText =
+    slides[slideIndex].title;
+
+  document.getElementById('slideText').innerText =
+    slides[slideIndex].text;
+
+  document.getElementById('slideNumber').innerText =
+    "Page " + (slideIndex + 1) + " of 7";
+
+  document.getElementById('prevButton').style.display =
+    slideIndex === 0 ? "none" : "inline-block";
+
+  document.getElementById('nextButton').innerText =
+    slideIndex === 6 ? "Finish ♡" : "Next →";
+}
+
+function changeSlide(direction) {
+
+  if (direction === 1 && slideIndex === 6) {
+    showPage('finalLetter');
+    return;
+  }
+
+  slideIndex += direction;
+
+  if (slideIndex < 0) slideIndex = 0;
+
+  renderSlide();
+}
+
+
+/* LOVE RAIN */
+
+function startRain() {
+
+  const symbols = ['💗','💕','💖','♡','🌸'];
+
+  for (let i = 0; i < 50; i++) {
+
+    setTimeout(() => {
+
+      const heart = document.createElement('div');
+
+      heart.className = 'heart-rain';
+
+      heart.innerText =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+      heart.style.left = Math.random() * 100 + 'vw';
+
+      heart.style.fontSize =
+        (18 + Math.random() * 20) + 'px';
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(),5000);
+
+    },i * 100);
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
